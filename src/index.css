@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-page: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efece4;
+  --border-subtle: rgba(20, 21, 24, 0.1);
+  --border-strong: rgba(20, 21, 24, 0.2);
+  --text-primary: #141518;
+  --text-secondary: #4e5058;
+  --text-muted: #757780;
+  --accent: #b87a14;
+  --accent-soft: rgba(184, 122, 20, 0.12);
+  --accent-glow: rgba(184, 122, 20, 0.18);
+}
+
+.dark {
+  --bg-page: #0b0c0e;
+  --bg-surface: #121418;
+  --bg-elevated: #191c22;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f2ed;
+  --text-secondary: #b4b2ab;
+  --text-muted: #7c7b75;
+  --accent: #e5a93c;
+  --accent-soft: rgba(229, 169, 60, 0.12);
+  --accent-glow: rgba(229, 169, 60, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #0b0c0e;
+}
+
+/* Subtle architectural grid background */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
