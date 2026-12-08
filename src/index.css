@@ -38,6 +38,7 @@
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -45,14 +46,27 @@ html {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   margin: 0;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
 }
 
 ::selection {
@@ -68,20 +82,22 @@ body {
     linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
 }
 
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+/* Custom sleek scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-page);
-}
+  ::-webkit-scrollbar-track {
+    background: var(--bg-page);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
 }

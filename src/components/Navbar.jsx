@@ -37,7 +37,10 @@ export default function Navbar({ theme, toggleTheme, onCopyEmail, copied, onOpen
   }, [])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
+    <header
+      className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none"
+      style={{ paddingTop: 'max(0.85rem, env(safe-area-inset-top))' }}
+    >
       <nav
         className={`mx-auto max-w-6xl pointer-events-auto rounded-2xl transition-all duration-300 border ${
           scrolled
@@ -137,7 +140,7 @@ export default function Navbar({ theme, toggleTheme, onCopyEmail, copied, onOpen
             <button
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -145,7 +148,7 @@ export default function Navbar({ theme, toggleTheme, onCopyEmail, copied, onOpen
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] cursor-pointer"
+              className="flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] cursor-pointer"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>

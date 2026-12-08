@@ -114,7 +114,10 @@ export default function Hero({ theme, onCopyEmail, copied }) {
   const currentCode = CODE_TABS.find((t) => t.id === activeTab) || CODE_TABS[0]
 
   return (
-    <section id="top" className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+    <section
+      id="top"
+      className="relative min-h-[100dvh] flex items-center pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden"
+    >
       {/* Interactive Constellation Particle Network */}
       <ParticleCanvas theme={theme} />
 
@@ -193,11 +196,11 @@ export default function Hero({ theme, onCopyEmail, copied }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3"
             >
               <a
                 href="#about"
-                className="group inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#0B0C0E] shadow-lg shadow-[var(--accent-glow)] hover:brightness-110 transition-all"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 sm:px-6 py-3 text-sm font-semibold text-[#0B0C0E] shadow-lg shadow-[var(--accent-glow)] hover:brightness-110 transition-all"
               >
                 About Me
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -205,17 +208,17 @@ export default function Hero({ theme, onCopyEmail, copied }) {
 
               <button
                 onClick={onCopyEmail}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-sm px-4 py-3 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent)]/60 transition-all cursor-pointer"
+                className="inline-flex max-w-full items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-sm px-4 py-3 text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent)]/60 transition-all cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-500" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-500" />
                     <span className="text-emerald-500">Email Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4 text-[var(--text-muted)]" />
-                    <span>{PROFILE.email}</span>
+                    <Copy className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                    <span className="truncate">{PROFILE.email}</span>
                   </>
                 )}
               </button>
@@ -287,14 +290,14 @@ export default function Hero({ theme, onCopyEmail, copied }) {
                   <DoodleSparkle className="absolute top-6 right-2 w-6 h-6 text-[var(--accent)] animate-pulse" />
                   <DoodleSparkle className="absolute bottom-8 left-2 w-4 h-4 text-[var(--accent)]/70" />
 
-                  {/* Dashed orbital ring */}
-                  <div className="pointer-events-none absolute h-[325px] w-[325px] sm:h-[368px] sm:w-[368px] rounded-full border border-dashed border-[var(--accent)]/35 animate-[spin_40s_linear_infinite]" />
+                  {/* Dashed orbital ring (sized safely for 360px+ phones through iPad & desktop) */}
+                  <div className="pointer-events-none absolute h-[256px] w-[256px] sm:h-[336px] sm:w-[336px] lg:h-[368px] lg:w-[368px] rounded-full border border-dashed border-[var(--accent)]/35 animate-[spin_40s_linear_infinite]" />
 
                   {/* Main Circular Cartoon Avatar */}
                   <motion.div
                     whileHover={{ scale: 1.03, rotate: 1.5 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                    className="relative h-64 w-64 sm:h-80 sm:w-80 rounded-full p-2 bg-gradient-to-br from-[#F5B82E] via-[var(--accent)] to-amber-600 shadow-2xl shadow-[var(--accent-glow)]"
+                    className="relative h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80 rounded-full p-2 bg-gradient-to-br from-[#F5B82E] via-[var(--accent)] to-amber-600 shadow-2xl shadow-[var(--accent-glow)]"
                   >
                     <div className="h-full w-full rounded-full overflow-hidden bg-[#F5B82E] ring-4 ring-[var(--bg-page)]">
                       <img
@@ -305,11 +308,11 @@ export default function Hero({ theme, onCopyEmail, copied }) {
                     </div>
                   </motion.div>
 
-                  {/* Floating Doodle Tech Pills — positioned clear of the waving hand */}
+                  {/* Floating Doodle Tech Pills — safe bounds on mobile, offset on tablet/desktop */}
                   <motion.div
                     animate={{ y: [0, -7, 0] }}
                     transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute -left-2 sm:-left-6 bottom-8 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text-primary)] shadow-lg"
+                    className="absolute left-0 sm:-left-6 bottom-3 sm:bottom-8 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 font-mono text-[11px] sm:text-xs font-semibold text-[var(--text-primary)] shadow-lg"
                   >
                     ☕ Java &amp; Spring
                   </motion.div>
@@ -317,7 +320,7 @@ export default function Hero({ theme, onCopyEmail, copied }) {
                   <motion.div
                     animate={{ y: [0, 7, 0] }}
                     transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                    className="absolute -right-2 sm:-right-6 top-12 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text-primary)] shadow-lg"
+                    className="absolute right-0 sm:-right-6 top-6 sm:top-12 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 font-mono text-[11px] sm:text-xs font-semibold text-[var(--text-primary)] shadow-lg"
                   >
                     ⚛ React · AI
                   </motion.div>

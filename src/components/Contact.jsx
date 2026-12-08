@@ -173,7 +173,7 @@ export default function Contact({ onCopyEmail, copied }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Enter your full name"
-                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/50 px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/50 px-4 py-3 sm:py-2.5 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
                 />
               </div>
               <div>
@@ -186,7 +186,7 @@ export default function Contact({ onCopyEmail, copied }) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="your.email@domain.com"
-                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/50 px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/50 px-4 py-3 sm:py-2.5 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function Contact({ onCopyEmail, copied }) {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Write your message, project details, or opportunity here..."
-                className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/50 px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors resize-none"
+                className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/50 px-4 py-3 sm:py-2.5 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors resize-none"
               />
             </div>
 

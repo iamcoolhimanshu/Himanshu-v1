@@ -79,7 +79,7 @@ export default function CommandPalette({ open, onClose, theme, toggleTheme, onCo
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[70] flex items-start justify-center bg-black/60 backdrop-blur-sm px-4 pt-24"
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-black/60 backdrop-blur-sm px-4 pt-12 sm:pt-24"
         >
           <motion.div
             initial={{ opacity: 0, y: -12, scale: 0.96 }}
@@ -97,7 +97,7 @@ export default function CommandPalette({ open, onClose, theme, toggleTheme, onCo
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or jump to a section..."
-                className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                className="flex-1 bg-transparent text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               <button
                 onClick={onClose}
@@ -107,7 +107,7 @@ export default function CommandPalette({ open, onClose, theme, toggleTheme, onCo
               </button>
             </div>
 
-            <div className="max-h-80 overflow-y-auto p-2 space-y-1">
+            <div className="max-h-[60dvh] sm:max-h-80 overflow-y-auto p-2 space-y-1">
               {filtered.length === 0 ? (
                 <p className="py-8 text-center text-xs text-[var(--text-muted)]">
                   No matching commands found.

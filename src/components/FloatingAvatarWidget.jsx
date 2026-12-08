@@ -13,7 +13,13 @@ export default function FloatingAvatarWidget({ onCopyEmail, copied }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div
+      className="fixed z-50 flex flex-col items-end"
+      style={{
+        bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
+        right: 'max(1.25rem, env(safe-area-inset-right))',
+      }}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -21,7 +27,7 @@ export default function FloatingAvatarWidget({ onCopyEmail, copied }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.92 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-            className="mb-3 w-76 sm:w-80 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-xl shadow-2xl shadow-black/30 overflow-hidden"
+            className="mb-3 w-[calc(100vw-2.5rem)] max-w-80 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-xl shadow-2xl shadow-black/30 overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-4 py-3">

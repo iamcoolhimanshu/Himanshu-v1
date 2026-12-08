@@ -35,6 +35,10 @@ export default function App() {
       root.classList.remove('dark')
     }
     localStorage.setItem('hv-theme', theme)
+    const themeMeta = document.querySelector('meta[name="theme-color"]')
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#0B0C0E' : '#F7F5F0')
+    }
   }, [theme])
 
   useEffect(() => {
