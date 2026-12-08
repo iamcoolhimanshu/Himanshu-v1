@@ -8,6 +8,7 @@ const TOPICS = ['Full-Time Role', 'Freelance / Project', 'Collaboration', 'Just 
 
 export default function Contact({ onCopyEmail, copied }) {
   const [form, setForm] = useState({ name: '', email: '', topic: TOPICS[0], message: '' })
+  const [pandaWave, setPandaWave] = useState(false)
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -132,11 +133,40 @@ export default function Contact({ onCopyEmail, copied }) {
             </div>
           </div>
 
-          {/* Interactive Message Form (clean placeholders, topic selector) */}
-          <form
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5"
-          >
+          {/* Interactive Message Form with Peeking Caped Panda Mascot */}
+          <div className="lg:col-span-7 relative mt-10 lg:mt-0">
+            {/* Cute Peeking Panda Perched on Top-Right Edge */}
+            <motion.button
+              type="button"
+              onClick={() => setPandaWave((v) => !v)}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4, scale: 1.04 }}
+              transition={{ duration: 0.5 }}
+              aria-label="Cute caped panda mascot"
+              className="group absolute -top-20 sm:-top-24 right-4 sm:right-8 z-20 cursor-pointer focus:outline-none"
+            >
+              <span
+                className={`pointer-events-none absolute -top-9 right-2 whitespace-nowrap rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)] shadow-lg transition-all duration-200 ${
+                  pandaWave
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0'
+                }`}
+              >
+                {pandaWave ? 'Ready to ship code! 🚀' : 'Say hi to Himanshu! 🐼'}
+              </span>
+              <img
+                src="/panda-mascot.png"
+                alt="Cute caped panda mascot peeking over contact card"
+                className="w-32 sm:w-40 h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] select-none"
+              />
+            </motion.button>
+
+            <form
+              onSubmit={handleSubmit}
+              className="relative z-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5"
+            >
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2">
                 What&apos;s this about?
@@ -217,7 +247,8 @@ export default function Contact({ onCopyEmail, copied }) {
                 <span>Send Message</span>
               </button>
             </div>
-          </form>
+            </form>
+          </div>
         </div>
 
         {/* Footer */}

@@ -332,8 +332,17 @@ export default function Hero({ theme, onCopyEmail, copied }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.3 }}
-                  className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl shadow-black/25 overflow-hidden"
+                  className="relative w-full mt-10 sm:mt-12"
                 >
+                  {/* Peeking Caped Panda on the Code Card */}
+                  <motion.img
+                    src="/panda-mascot.png"
+                    alt="Caped panda mascot peeking over code card"
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute -top-16 sm:-top-20 right-4 z-20 w-28 sm:w-32 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] select-none"
+                  />
+                  <div className="relative z-10 w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl shadow-black/25 overflow-hidden">
                   <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 px-4 py-3">
                     <div className="flex items-center gap-1.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
@@ -376,6 +385,7 @@ export default function Hero({ theme, onCopyEmail, copied }) {
                         </div>
                       ))}
                     </div>
+                  </div>
                   </div>
                 </motion.div>
               )}
